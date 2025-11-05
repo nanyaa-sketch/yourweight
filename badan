@@ -1,0 +1,103 @@
+def hitung_bmi(berat, tinggi_cm):
+    tinggi_m = tinggi_cm / 100
+    bmi = berat / (tinggi_m ** 2)
+    return bmi
+
+def tentukan_kategori_saran(bmi):
+    if bmi < 17:
+        kategori = "Sangat Kurus"
+        saran_makan = (
+            "Sarapan: Nasi merah atau roti gandum + telur dadar + segelas susu atau yoghurt.\n"
+            "Camilan pagi: Kacang‑kacangan + buah pisang.\n"
+            "Makan siang: Nasi + ayam/ikan panggang + sayur.\n"
+            "Camilan sore: Smoothie buah atau sandwich keju.\n"
+            "Makan malam: Ikan + kentang/kentang rebus + sayur.\n"
+            "Tips: Tambah porsi sedikit demi sedikit dan makan malam tambahan bila perlu."
+        )
+        saran_olahraga = (
+            "Olahraga: Fokus pada latihan kekuatan (strength training) 2‑3×/minggu untuk tambah massa otot.\n"
+            "Tambahkan aktivitas kardio ringan/moderat seperti jalan cepat atau sepeda 20‑30 menit, 2‑3×/minggu.\n"
+            "(Olahraga membantu rangsang nafsu makan dan pembentukan otot) :contentReference[oaicite:0]{index=0}"
+        )
+    elif bmi < 18.5:
+        kategori = "Kurus"
+        saran_makan = (
+            "Sarapan: Oatmeal dengan buah + madu sedikit.\n"
+            "Camilan pagi: Yogurt rendah lemak + buah.\n"
+            "Makan siang: Nasi + tahu/tempe + sayur + lauk ikan/ayam.\n"
+            "Camilan sore: Roti gandum + selai kacang.\n"
+            "Makan malam: Nasi merah + daging tanpa lemak + sayur kukus.\n"
+            "Tips: Fokus makanan bergizi & kalori cukup, bukan hanya banyak."
+        )
+        saran_olahraga = (
+            "Olahraga: Latihan beban (compound exercise) 2‑3×/minggu untuk naikkan berat badan secara sehat.\n"
+            "Tambahkan kardio ringan agar stamina dan kesehatan jantung tetap baik."
+        )
+    elif bmi < 25:
+        kategori = "Ideal"
+        saran_makan = (
+            "Sarapan: Roti gandum + telur rebus + sayur.\n"
+            "Camilan pagi: Buah segar (apel/jeruk).\n"
+            "Makan siang: Nasi merah/putih kecil + ikan/ayam + sayur salad.\n"
+            "Camilan sore: Smoothie sayur‑buah atau yogurt rendah lemak.\n"
+            "Makan malam: Karbohidrat kompleks + protein + sayur.\n"
+            "Tips: Pertahankan pola makan & aktivitas minimal 30 menit/hari."
+        )
+        saran_olahraga = (
+            "Olahraga: Kombinasikan latihan kekuatan + kardio moderat + fleksibilitas.\n"
+            "Target: minimal 150 menit aktivitas moderat per minggu. :contentReference[oaicite:1]{index=1}"
+        )
+    elif bmi < 30:
+        kategori = "Gemuk"
+        saran_makan = (
+            "Sarapan: Roti gandum atau oatmeal tanpa gula banyak + buah.\n"
+            "Camilan pagi: Buah atau sayur, hindari snack kemasan.\n"
+            "Makan siang: Kurangi nasi, lebih banyak sayur + protein tanpa lemak.\n"
+            "Camilan sore: Jus tanpa gula tambahan atau sayur‑buah potong.\n"
+            "Makan malam: Karbohidrat kecil (nasi merah setengah porsi) + banyak sayur + protein.\n"
+            "Tips: Kontrol porsi, hindari makanan manis/bersoda, aktif bergerak."
+        )
+        saran_olahraga = (
+            "Olahraga: Aktivitas kardio moderat 30‑45 menit, 3‑5×/minggu + latihan kekuatan untuk otot.\n"
+            "Tujuannya: membantu pembakaran lemak & menjaga massa otot. :contentReference[oaicite:2]{index=2}"
+        )
+    else:
+        kategori = "Obesitas"
+        saran_makan = (
+            "Sarapan: Oatmeal atau bubur gandum tanpa gula tambahan + ½ buah.\n"
+            "Camilan pagi: Wortel / timun / buah rendah gula.\n"
+            "Makan siang: Sayur banyak (½ piring), protein tanpa lemak, sedikit karbohidrat.\n"
+            "Camilan sore: Air putih + buah kecil atau yogurt plain.\n"
+            "Makan malam: Fokus sayur + protein, minimal karbohidrat berat.\n"
+            "Tips: Hindari olahan/gorengan/minuman manis; olahraga ringan‑sedang; konsultasi ahli gizi/medis."
+        )
+        saran_olahraga = (
+            "Olahraga: Mulai dengan aktivitas berdampak rendah (low‑impact) seperti jalan kaki, berenang, bersepeda ringan.\n"
+            "Durasi: mulai dari 30 menit/hari, tingkatkan secara bertahap ke ≥150 menit/minggu. :contentReference[oaicite:3]{index=3}"
+        )
+    return kategori, saran_makan, saran_olahraga
+
+def main():
+    print("=== Program Cek Berat Badan + Saran Makan & Olahraga ===")
+    try:
+        tinggi = float(input("Masukkan tinggi badan (cm): "))
+        berat = float(input("Masukkan berat badan (kg): "))
+    except ValueError:
+        print("Input tidak valid. Pastikan memasukkan angka.")
+        return
+
+    bmi = hitung_bmi(berat, tinggi)
+    kategori, saran_makan, saran_olahraga = tentukan_kategori_saran(bmi)
+
+    print("\n=== HASIL ===")
+    print(f"Tinggi badan : {tinggi:.1f} cm")
+    print(f"Berat badan  : {berat:.1f} kg")
+    print(f"Nilai BMI    : {bmi:.2f}")
+    print(f"Kategori     : {kategori}")
+    print("\n--- Saran Makan ---")
+    print(saran_makan)
+    print("\n--- Saran Olahraga ---")
+    print(saran_olahraga)
+
+if __name__ == "__main__":
+    main()
